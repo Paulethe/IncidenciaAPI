@@ -56,6 +56,12 @@ public class IncidenciaMultimediaController(IncidenciaMultimediaService servicio
             : File(r.Value.Contenido, r.Value.ContentType, enableRangeProcessing: true);
     }
 
+    [HttpDelete("video")]
+    [ProducesResponseType(StatusCodes.Status204NoContent)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<IActionResult> EliminarVideo(int id, CancellationToken ct)
+        => await servicio.EliminarVideoAsync(id, ct) ? NoContent() : NotFound();
+
     private IActionResult Responder(int id, ResultadoMultimedia resultado) => resultado switch
     {
         ResultadoMultimedia.Ok => NoContent(),
